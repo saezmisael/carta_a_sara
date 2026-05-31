@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>✨ Carta de Amor · Sara Ramos · Misael Saez ✨</title>
+  <!-- Tipografías románticas -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700;1,800&family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #0a0212;
+      background-image: radial-gradient(circle at 30% 20%, #2a1638 0%, #030008 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Inter', sans-serif;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* ========== PANTALLA DEL SOBRE (INICIAL) ========== */
+    .sobre-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 30% 20%, #2a1638 0%, #030008 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      transition: opacity 1s ease, visibility 0.5s;
+      cursor: pointer;
+    }
+
+    .sobre {
+      text-align: center;
+      animation: flotar 2s infinite ease-in-out;
+      cursor: pointer;
+      width: 100%;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    @keyframes flotar {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-15px); }
+      100% { transform: translateY(0px); }
+    }
+
+    .sobre-icono {
+      font-size: clamp(6rem, 25vw, 14rem);
+      filter: drop-shadow(0 0 20px rgba(255, 120, 230, 0.8));
+      transition: transform 0.3s ease;
+      display: inline-block;
+    }
+
+    .sobre-icono:hover {
+      transform: scale(1.05);
+    }
+
+    .sobre-texto {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(1.2rem, 5vw, 2rem);
+      color: #e2b9ff;
+      margin-top: 1.5rem;
+      letter-spacing: 2px;
+      text-shadow: 0 0 10px rgba(200, 100, 255, 0.5);
+    }
+
+    .sobre-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(0.9rem, 3.5vw, 1.1rem);
+      color: #d4aaff;
+      margin-top: 0.8rem;
+      letter-spacing: 1px;
+      line-height: 1.6;
+    }
+
+    .sobre-sub strong {
+      color: #ffb3ff;
+      font-weight: 600;
+    }
+
+    /* ========== PANTALLA PRINCIPAL (CONTENIDO) - TODO CENTRADO ========== */
+    .contenido-principal {
+      position: relative;
+      z-index: 10;
+      max-width: 950px;
+      width: 100%;
+      padding: 2rem;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 1.2s ease, visibility 0.5s;
+      text-align: center;
+    }
+
+    .contenido-principal.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* Línea 1: con rayitas — alrededor - CORREGIDA */
+    .linea1 {
+      font-family: 'Cormorant Garamond', 'Times New Roman', serif;
+      font-size: clamp(1.3rem, 4.5vw, 1.8rem);
+      font-weight: 500;
+      font-style: italic;
+      color: #f3e6ff;
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.2px;
+      text-shadow: 0 0 10px rgba(200, 130, 255, 0.3);
+      text-align: center;
+    }
+
+    .reaccion {
+      background: linear-gradient(145deg, #ffc0f8, #ff86e8, #fd72e0);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      font-weight: 700;
+      font-style: normal;
+    }
+
+    /* Línea 2: Great Vibes */
+    .linea2 {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2rem, 7vw, 3.5rem);
+      font-weight: 400;
+      background: linear-gradient(135deg, #ffdbff, #ffadf5, #f285ff, #e06eff);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin: 0.8rem 0;
+      letter-spacing: 1px;
+      text-shadow: 0 0 15px rgba(200, 100, 255, 0.4);
+      text-align: center;
+    }
+
+    /* Línea 3: TE AMO MI AMOR · SARA RAMOS */
+    .linea3 {
+      font-family: 'Cormorant Garamond', serif;
+      margin-top: 1.8rem;
+      font-size: clamp(1.2rem, 5vw, 1.8rem);
+      letter-spacing: 4px;
+      font-weight: 700;
+      background: linear-gradient(120deg, #ffc0f0, #ff9ae8, #f07eff);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 8px rgba(255, 100, 220, 0.4);
+      text-align: center;
+    }
+
+    /* FIRMA: —Misael Sáez ✨ */
+    .firma {
+      margin-top: 2.5rem;
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(1.3rem, 5.5vw, 2rem);
+      color: #e2b9ff;
+      text-align: center;
+      text-shadow: 0 0 10px rgba(200, 100, 255, 0.4);
+    }
+
+    .firma span {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(0.9rem, 3.5vw, 1.2rem);
+      color: #ffccee;
+      letter-spacing: 1px;
+    }
+
+    /* estrellas de fondo fijas */
+    .stars {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .star {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0;
+      animation: twinkle 3s infinite alternate;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.1; transform: scale(0.7);}
+      100% { opacity: 0.95; transform: scale(1.3);}
+    }
+
+    /* ESTRELLAS FUGACES */
+    .estrella-fugaz {
+      position: fixed;
+      width: 3px;
+      height: 3px;
+      background: linear-gradient(135deg, #ffffff, #ffd0ff, #ffa0ff);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 15;
+      opacity: 0;
+      box-shadow: 0 0 8px #ffa5ff, 0 0 12px #ff6eff;
+    }
+
+    /* cursor mágico */
+    .cursor-trail {
+      position: fixed;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      filter: blur(1px);
+      opacity: 0;
+    }
+
+    .constellation-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9998;
+    }
+
+    .romantic-deco {
+      width: 80px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #c88eff, #ffa5f0, #c88eff, transparent);
+      margin: 0.8rem auto;
+      opacity: 0.5;
+      border-radius: 2px;
+    }
+
+    /* ocultar el sobre después del clic */
+    .sobre-container.oculto {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+<!-- SOBRE INICIAL (SOLO SOBRE) -->
+<div class="sobre-container" id="sobreContainer">
+  <div class="sobre">
+    <div class="sobre-icono">✉️</div>
+    <div class="sobre-texto">Una carta especial para ti</div>
+    <div class="sobre-sub">
+      Para: <strong>Sara Ramos</strong><br>
+      De: <strong>Misael Saez</strong>
+    </div>
+  </div>
+</div>
+
+<!-- CONTENIDO PRINCIPAL - TODO CENTRADO Y CORREGIDO -->
+<div class="contenido-principal" id="contenidoPrincipal">
+  <div class="linea1">
+    — Mientras otros solo <span class="reaccion">reaccionan</span> a historias... —
+  </div>
+  <div class="romantic-deco"></div>
+  <div class="linea2">
+    Yo programé un Universo !!!
+  </div>
+  <div class="romantic-deco"></div>
+  <div class="linea3">
+    TE AMO MI AMOR · SARA RAMOS
+  </div>
+  <div class="firma">
+    —Misael Sáez ✨
+  </div>
+</div>
+
+<div class="stars" id="stars"></div>
+
+<script>
+  // ============================================================
+  // 0. FUNCIÓN PARA ABRIR EL SOBRE Y MOSTRAR EL CONTENIDO
+  // ============================================================
+  const sobreContainer = document.getElementById('sobreContainer');
+  const contenidoPrincipal = document.getElementById('contenidoPrincipal');
+
+  function abrirSobre() {
+    sobreContainer.classList.add('oculto');
+    contenidoPrincipal.classList.add('visible');
+    
+    setTimeout(() => {
+      iniciarEstrellasFugaces();
+    }, 500);
+  }
+
+  sobreContainer.addEventListener('click', abrirSobre);
+  sobreContainer.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      abrirSobre();
+    }
+  });
+  sobreContainer.setAttribute('tabindex', '0');
+  sobreContainer.setAttribute('role', 'button');
+
+  // ============================================================
+  // 1. ESTRELLAS DE FONDO FIJAS
+  // ============================================================
+  const starsContainer = document.getElementById('stars');
+  function createStars() {
+    starsContainer.innerHTML = '';
+    const count = window.innerWidth < 700 ? 160 : 280;
+    for (let i = 0; i < count; i++) {
+      const star = document.createElement('div');
+      star.classList.add('star');
+      const size = Math.random() * 3.5 + 0.8;
+      star.style.width = `${size}px`;
+      star.style.height = `${size}px`;
+      star.style.left = `${Math.random() * 100}%`;
+      star.style.top = `${Math.random() * 100}%`;
+      star.style.animationDuration = `${Math.random() * 3.5 + 1.5}s`;
+      star.style.animationDelay = `${Math.random() * 6}s`;
+      const colors = ['#ffb3ff', '#e6b0ff', '#ff94e6', '#d96eff', '#c288ff', '#f0a5ff'];
+      star.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+      star.style.boxShadow = `0 0 6px ${star.style.backgroundColor}`;
+      starsContainer.appendChild(star);
+    }
+  }
+  createStars();
+  window.addEventListener('resize', () => setTimeout(createStars, 200));
+
+  // ============================================================
+  // 2. ESTRELLAS FUGACES
+  // ============================================================
+  let estrellasFugacesActivas = false;
+  let estrellasFugaces = [];
+
+  class EstrellaFugaz {
+    constructor() {
+      this.element = document.createElement('div');
+      this.element.className = 'estrella-fugaz';
+      document.body.appendChild(this.element);
+      this.reset();
+    }
+
+    reset() {
+      const borde = Math.floor(Math.random() * 4);
+      const ancho = window.innerWidth;
+      const alto = window.innerHeight;
+      
+      switch(borde) {
+        case 0:
+          this.x = Math.random() * ancho;
+          this.y = -10;
+          break;
+        case 1:
+          this.x = ancho + 10;
+          this.y = Math.random() * alto;
+          break;
+        case 2:
+          this.x = Math.random() * ancho;
+          this.y = alto + 10;
+          break;
+        default:
+          this.x = -10;
+          this.y = Math.random() * alto;
+      }
+      
+      const targetX = Math.random() * ancho;
+      const targetY = Math.random() * alto;
+      const dx = targetX - this.x;
+      const dy = targetY - this.y;
+      const distancia = Math.hypot(dx, dy);
+      
+      this.velocidad = Math.random() * 0.9 + 0.3;
+      this.vx = (dx / distancia) * this.velocidad;
+      this.vy = (dy / distancia) * this.velocidad;
+      
+      this.opacidad = Math.random() * 0.7 + 0.3;
+      this.tamano = Math.random() * 4 + 2;
+      
+      this.element.style.width = `${this.tamano}px`;
+      this.element.style.height = `${this.tamano}px`;
+      this.element.style.opacity = this.opacidad;
+      
+      const colores = ['#ffb3ff', '#ff94e6', '#ffc0ff', '#ffa0f0', '#ffffff'];
+      this.element.style.background = `radial-gradient(circle, ${colores[Math.floor(Math.random() * colores.length)]}, #ff6eff)`;
+      
+      this.active = true;
+      this.updatePosition();
+    }
+
+    updatePosition() {
+      if (!this.active) return;
+      this.x += this.vx;
+      this.y += this.vy;
+      
+      if (this.x < -100 || this.x > window.innerWidth + 100 || 
+          this.y < -100 || this.y > window.innerHeight + 100) {
+        this.reset();
+      }
+      
+      this.element.style.left = `${this.x}px`;
+      this.element.style.top = `${this.y}px`;
+      
+      const intensidad = Math.sin(Date.now() * 0.005) * 0.3 + 0.5;
+      this.element.style.boxShadow = `0 0 ${6 * intensidad}px #ffa5ff, 0 0 ${12 * intensidad}px #ff6eff`;
+    }
+
+    animate() {
+      if (this.active) {
+        this.updatePosition();
+        requestAnimationFrame(() => this.animate());
+      }
+    }
+  }
+
+  function iniciarEstrellasFugaces() {
+    if (estrellasFugacesActivas) return;
+    estrellasFugacesActivas = true;
+    for (let i = 0; i < 14; i++) {
+      setTimeout(() => {
+        const estrella = new EstrellaFugaz();
+        estrella.animate();
+        estrellasFugaces.push(estrella);
+      }, i * 150);
+    }
+  }
+
+  // ============================================================
+  // 3. ESTELA DEL MOUSE
+  // ============================================================
+  const trailCount = 16;
+  let trailElements = [];
+  let positions = Array(trailCount).fill({ x: 0, y: 0 });
+
+  function createTrail() {
+    const trailLayer = document.createElement('div');
+    trailLayer.style.position = 'fixed';
+    trailLayer.style.top = '0';
+    trailLayer.style.left = '0';
+    trailLayer.style.width = '100%';
+    trailLayer.style.height = '100%';
+    trailLayer.style.pointerEvents = 'none';
+    trailLayer.style.zIndex = '9999';
+    document.body.appendChild(trailLayer);
+    for (let i = 0; i < trailCount; i++) {
+      const dot = document.createElement('div');
+      dot.classList.add('cursor-trail');
+      trailLayer.appendChild(dot);
+      trailElements.push(dot);
+    }
+  }
+
+  function updateTrail() {
+    for (let i = 0; i < trailElements.length; i++) {
+      const pos = positions[i];
+      if (pos && trailElements[i]) {
+        const dot = trailElements[i];
+        dot.style.left = `${pos.x - 4}px`;
+        dot.style.top = `${pos.y - 4}px`;
+        const life = 1 - (i / trailCount);
+        const opacity = 0.7 * life;
+        dot.style.opacity = opacity;
+        const size = 3 + (1 - life) * 7;
+        dot.style.width = `${size}px`;
+        dot.style.height = `${size}px`;
+        dot.style.filter = `blur(${i * 0.35}px)`;
+        dot.style.background = `radial-gradient(circle, #ffc0ff, #ff70e8)`;
+        dot.style.boxShadow = `0 0 ${8 * life}px #ff8aee`;
+      }
+    }
+    requestAnimationFrame(updateTrail);
+  }
+
+  createTrail();
+  document.addEventListener('mousemove', (e) => {
+    positions.unshift({ x: e.clientX, y: e.clientY });
+    positions.pop();
+  });
+  document.addEventListener('mouseleave', () => trailElements.forEach(dot => dot.style.opacity = '0'));
+  document.addEventListener('mouseenter', () => trailElements.forEach(dot => dot.style.opacity = '0.5'));
+  updateTrail();
+
+  // ============================================================
+  // 4. CONSTELACIONES DINÁMICAS
+  // ============================================================
+  let constellationCanvas, ctx, pointsHistory = [];
+  function setupConstellationCanvas() {
+    const canvas = document.createElement('canvas');
+    canvas.className = 'constellation-canvas';
+    document.body.appendChild(canvas);
+    constellationCanvas = canvas;
+    ctx = canvas.getContext('2d');
+    function resizeCanvas() {
+      constellationCanvas.width = window.innerWidth;
+      constellationCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+    const pointsMax = 22;
+    document.addEventListener('mousemove', (e) => {
+      pointsHistory.push({ x: e.clientX, y: e.clientY, life: 1.0 });
+      if (pointsHistory.length > pointsMax) pointsHistory.shift();
+    });
+    function drawConstellations() {
+      if (!ctx) return;
+      ctx.clearRect(0, 0, constellationCanvas.width, constellationCanvas.height);
+      if (pointsHistory.length >= 2) {
+        for (let i = 0; i < pointsHistory.length - 1; i++) {
+          const p1 = pointsHistory[i];
+          const p2 = pointsHistory[i + 1];
+          if (p1 && p2 && p1.life > 0.05 && p2.life > 0.05) {
+            const dist = Math.hypot(p1.x - p2.x, p1.y - p2.y);
+            if (dist < 140) {
+              ctx.beginPath();
+              ctx.moveTo(p1.x, p1.y);
+              ctx.lineTo(p2.x, p2.y);
+              ctx.strokeStyle = `rgba(210, 130, 255, ${0.45 * Math.min(p1.life, p2.life)})`;
+              ctx.lineWidth = 1.5;
+              ctx.stroke();
+            }
+            ctx.beginPath();
+            ctx.arc(p1.x, p1.y, 3, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(220, 140, 255, ${0.6 * p1.life})`;
+            ctx.fill();
+          }
+        }
+      }
+      if (pointsHistory.length > 0) {
+        const last = pointsHistory[pointsHistory.length - 1];
+        if (last && last.life > 0.1) {
+          ctx.beginPath();
+          ctx.arc(last.x, last.y, 4.5, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 160, 250, 0.85)`;
+          ctx.fill();
+        }
+      }
+      for (let i = 0; i < pointsHistory.length; i++) {
+        pointsHistory[i].life -= 0.022;
+        if (pointsHistory[i].life <= 0) {
+          pointsHistory.splice(i, 1);
+          i--;
+        }
+      }
+      requestAnimationFrame(drawConstellations);
+    }
+    drawConstellations();
+  }
+  setupConstellationCanvas();
+
+  // ============================================================
+  // 5. CHISPAS AL HACER CLIC
+  // ============================================================
+  document.body.addEventListener('click', (e) => {
+    if (!contenidoPrincipal.classList.contains('visible')) return;
+    
+    const symbols = ['✦', '✧', '❤️', '✨', '💜', '🌙', '⭐', '💖', '🌸'];
+    for (let i = 0; i < 8; i++) {
+      const spark = document.createElement('div');
+      spark.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+      spark.style.position = 'fixed';
+      spark.style.left = `${e.clientX + (Math.random() - 0.5) * 60}px`;
+      spark.style.top = `${e.clientY + (Math.random() - 0.5) * 60}px`;
+      spark.style.fontSize = `${Math.random() * 16 + 10}px`;
+      spark.style.color = `hsl(${Math.random() * 40 + 280}, 85%, 68%)`;
+      spark.style.opacity = '0.95';
+      spark.style.pointerEvents = 'none';
+      spark.style.zIndex = '10000';
+      spark.style.filter = 'drop-shadow(0 0 6px #ff8aff)';
+      spark.style.transition = 'transform 0.8s ease-out, opacity 0.7s';
+      document.body.appendChild(spark);
+      setTimeout(() => {
+        spark.style.transform = 'translateY(-45px) translateX(15px) rotate(20deg)';
+        spark.style.opacity = '0';
+        setTimeout(() => spark.remove(), 900);
+      }, 20);
+    }
+  });
+
+  // ============================================================
+  // 6. RESPONSIVE
+  // ============================================================
+  window.addEventListener('resize', () => {
+    setTimeout(() => {
+      if (estrellasFugacesActivas) {
+        estrellasFugaces.forEach(estrella => {
+          if (estrella && estrella.reset) estrella.reset();
+        });
+      }
+    }, 100);
+  });
+</script>
+</body>
+</html>
